@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\MyBuds;
+use App\Http\Controllers\MyMonitor;
 use App\Http\Controllers\MyPlaceController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -11,14 +13,10 @@ Route::get('/', function () {
 Route::get('/my_page', [MyPlaceController::class,'index']);
 
 
-Route::get('/my_huawei', function () {
-    return 'huawei FreeBuds 5i';
-});
+Route::get('/my_huawei', [MyBuds::class, 'index']);
 
 
-Route::get('/', function (){
-    return "DELL";
-});
+Route::get('/', [MyMonitor::class, 'index']);
 
 
 Route::get('/HH', [\App\Http\Controllers\MyHhController::class, 'index']);
