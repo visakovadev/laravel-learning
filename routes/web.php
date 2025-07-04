@@ -1,15 +1,30 @@
 <?php
 
+use App\Http\Controllers\MyPlaceController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
-    return Inertia::render('Welcome');
-})->name('home');
+    return 'aaaaaaaaaaaaa';
+});
 
-Route::get('dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/my_page', [MyPlaceController::class,'index']);
+
+
+Route::get('/my_huawei', function () {
+    return 'huawei FreeBuds 5i';
+});
+
+
+Route::get('/', function (){
+    return "DELL";
+});
+
+
+Route::get('/HH', function () {
+    return 'Канатная дорога';
+});
+
 
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
