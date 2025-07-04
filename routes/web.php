@@ -21,9 +21,7 @@ Route::get('/', function (){
 });
 
 
-Route::get('/HH', function () {
-    return 'Канатная дорога';
-});
+Route::get('/HH', [\App\Http\Controllers\MyHhController::class, 'index']);
 
 
 require __DIR__.'/settings.php';
