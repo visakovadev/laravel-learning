@@ -8,20 +8,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Post extends Model
 {
-//    use SoftDeletes;
+    use SoftDeletes;
 
     protected $fillable = [
         'title',
         'content',
-        'slug',
-        'user_id',
-        'published',
-        'published_at'
+        'image',
+        'likes',
+        'is_published'
     ];
 
     protected $casts = [
-        'published' => 'boolean',
-        'published_at' => 'datetime'
+        'is_published' => 'boolean'
     ];
 
     public function user(): BelongsTo

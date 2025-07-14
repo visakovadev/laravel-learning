@@ -19,6 +19,8 @@ return new class extends Migration
             $table->unsignedInteger('likes')->nullable();
             $table->boolean('is_published')->default(1);
             $table->timestamps();
+
+            $table->softDeletes();
         });
     }
 
@@ -30,3 +32,4 @@ return new class extends Migration
         Schema::dropIfExists('posts');
     }
 };
+
