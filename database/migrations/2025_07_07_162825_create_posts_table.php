@@ -9,7 +9,7 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+    public function up()
     {
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
@@ -21,6 +21,13 @@ return new class extends Migration
             $table->timestamps();
 
             $table->softDeletes();
+
+            $table->unsignedBigInteger('category_id')->nullable();
+
+            $table->index('category_id', 'post_category_idx');
+
+            $table->foreign('category_id', 'post_category_fk')->on('categories')->references('id');
+
         });
     }
 
@@ -32,4 +39,5 @@ return new class extends Migration
         Schema::dropIfExists('posts');
     }
 };
+
 
