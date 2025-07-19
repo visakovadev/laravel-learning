@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Post;
+use App\Models\PostTag;
 use App\Models\Tag;
 use Illuminate\Http\Request;
 
@@ -33,8 +34,18 @@ class PostController extends Controller
             'category_id' => '',
             'tags' => '',
         ]);
-        dd($data);
-        Post::create($data);
+        dump(request()->all());
+        $tags = $data['tags'];
+        unset($data['tags']);
+
+        $post = Post::create($data);
+        foreach ($tags as $tag) {
+            PostTag::firstOrCreate([
+                'tag_id' => $tag,
+                'post_id' => $post->id,
+            ]);
+        }
+
         return redirect()->route('post.index');
     }
 

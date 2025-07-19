@@ -10,20 +10,27 @@ class Post extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = [
-        'title',
-        'content',
-        'image',
-        'likes',
-        'is_published'
-    ];
+//    protected $fillable = [
+//        'title',
+//        'content',
+//        'image',
+//        'likes',
+//        'is_published'
+//    ];
+//
+//    protected $casts = [
+//        'is_published' => 'boolean'
+//    ];
+    protected $table = 'posts';
+    protected $guarded = false;
 
-    protected $casts = [
-        'is_published' => 'boolean'
-    ];
-
-    public function user(): BelongsTo
+    public function category(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Category::class, 'category_id', 'id');
+    }
+
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class, 'post_tags','post_id', 'tag_id');
     }
 }
