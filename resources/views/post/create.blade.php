@@ -7,21 +7,37 @@
 
             <div class="mb-3">
                 <label for="title" class="form-label">Title</label>
-                <input type="text" name="title" class="form-control" id="title" placeholder="Title">
+                <input
+                    value="{{ old('title') }}"
+                    type="text" name="title" class="form-control" id="title" placeholder="Title">
+                @error('title')
+                <p class="text-danger">{{ $message }}</p>
+                @enderror
             </div>
             <div class="mb-3">
                 <label for="content" class="form-label">Content</label>
+                <input
+                    value="{{ old('content') }}"
                 <textarea name="content" class="form-control" id="content" placeholder="Content"></textarea>
+                @error('content')
+                <p class="text-danger">{{ $message }}</p>
+                @enderror
             </div>
             <div class="mb-3">
                 <label for="image" class="form-label">Image</label>
-                <input name="image" type="text" class="form-control" id="image" placeholder="Image">
+                <input
+                    value="{{ old('image') }}" name="image" type="text" class="form-control" id="image"
+                    placeholder="Image">
+                @error('image')
+                <p class="text-danger">{{ $message }}</p>
+                @enderror
             </div>
             <div class="mb-3">
                 <label for="category_id" class="form-label">Category</label>
                 <select class="form-select form-select-sm" id="category_id" name="category_id">
                     @foreach($categories as $category)
                         <option
+                            {{ old('category_id') == $category->id ? 'selected' : ''}}
                             value="{{ $category->id }}"
                             {{ (isset($post) && $post->category_id == $category->id) ? 'selected' : '' }}>
                             {{ $category->title }}
