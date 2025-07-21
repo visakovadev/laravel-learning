@@ -11,12 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('comments', function (Blueprint $table) {
+        Schema::create('posts', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('post_id')->constrained()->onDelete('cascade');
-            $table->string('author');
-            $table->text('message');
+            $table->string('title');
+            $table->text('content');
+            $table->string('image')->nullable();
+            $table->boolean('is_published')->default(1);
             $table->timestamps();
+            $table->softDeletes();
+
+            $table->unsignedBigInteger('category_id');
         });
     }
 
@@ -25,7 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('comments');
+        Schema::dropIfExists('posts');
     }
 };
-
