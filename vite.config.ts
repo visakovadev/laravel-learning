@@ -2,12 +2,12 @@ import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
 import path from 'path';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'vite';
+import {defineConfig} from 'vite';
 
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/js/app.ts'],
+            input: ['resources/js/app.ts', 'resources/sass/app.scss',],
             ssr: 'resources/js/ssr.ts',
             refresh: true,
         }),
@@ -18,7 +18,8 @@ export default defineConfig({
                     base: null,
                     includeAbsolute: false,
                 },
-            },
+            }
+
         }),
     ],
     resolve: {
