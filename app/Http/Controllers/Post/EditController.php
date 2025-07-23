@@ -10,7 +10,7 @@ use App\Models\Tag;
 use Illuminate\Http\Request;
 
 class
-EditController extends Controller
+EditController extends BaseController
 {
     public function __invoke(Post $post)
     {
