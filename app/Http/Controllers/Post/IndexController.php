@@ -3,18 +3,21 @@
 namespace App\Http\Controllers\Post;
 
 use App\Http\Controllers\Controller;
-use App\Models\Category;
+use App\Http\Filters\PostFilter;
+use App\Http\Requests\Post\FilterReguest;
 use App\Models\Post;
-use App\Models\Tag;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Http\Request;
-
 class IndexController extends BaseController
 {
-    public function __invoke()
+    public function __invoke(FilterReguest $request)
     {
-        /** @var \Illuminate\Pagination\LengthAwarePaginator|Collection|Post $posts */
-        $posts = Post::query()->paginate(10);
-        return view('post.index', compact('posts'));
+        $data = $request->validated();
+
+        $filter = app()->make(PostFilter::class, ['queryParams'=> array_filter($data)]);
+        $posts = Post::filter($filter)->paginate(10);
+
+
+//        /** @var \Illuminate\Pagination\LengthAwarePaginator|Collection|Post $posts */
+//        $posts = Post::query()->paginate(10);
+          return view('post.index', compact('posts'));
     }
 }
