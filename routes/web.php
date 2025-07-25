@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\Post\CreateController;
 use App\Http\Controllers\Post\DestroyController;
@@ -16,9 +17,7 @@ use Illuminate\Support\Facades\Route;
 
 //use Inertia\Inertia;
 
-Route::get('/', function () {
-    return 'aaaaaaaaaaaaa';
-});
+Route::get('/', [HomeController::class, 'index'])->name('index');
 
 Route::prefix('posts')->name('post.')->group(function () {
     Route::get('/', IndexController::class)->name('index');
@@ -43,6 +42,7 @@ Route::get('/contacts', [ContactController::class, 'index'])->name('contact.inde
 Route::get('/about', [AboutController::class, 'index'])->name('about.index');
 
 require __DIR__ . '/settings.php';
-require __DIR__ . '/auth.php';
 
+Auth::routes();
 
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

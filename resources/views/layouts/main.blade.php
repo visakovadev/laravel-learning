@@ -15,6 +15,7 @@
 
 {{-- Навигационная панель --}}
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
+
     <div class="container">
         <a class="navbar-brand" href="{{ route('main.index') }}">MySite</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
