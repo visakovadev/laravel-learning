@@ -8,12 +8,11 @@
 
     <title>Laravel App</title>
 
-    {{-- Подключение стилей и JS через Vite --}}
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 </head>
 <body>
 
-{{-- Навигационная панель --}}
+
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
 
     <div class="container">
@@ -39,15 +38,18 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('contact.index') }}">Contacts</a>
                 </li>
-{{--                <li class="nav-item">--}}
-{{--                    <a class="nav-link" href="{{ route('admin.post.index') }}">Admin</a>--}}
-{{--                </li>--}}
+
+                @can('view', auth()->user())
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('admin.post.index') }}">Admin</a>
+                    </li>
+                @endcan
             </ul>
         </div>
     </div>
 </nav>
 
-{{-- Контент страницы --}}
+
 <div class="container mt-4">
     @yield('content')
 </div>

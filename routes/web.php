@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('index');
 
-Route::prefix('posts')->name('post.')->group(function () {
+Route::prefix('posts')->middleware('admin')->name('post.')->group(function () {
     Route::get('/', IndexController::class)->name('index');
     Route::get('/create', CreateController::class)->name('create');
 

@@ -16,6 +16,10 @@ class AdminPanelMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if (auth()->guest()) {
+            return redirect()->route('login');
+        }
+
         if (auth()->user()->role !== 'admin') {
             return redirect()->route('home');
         }
