@@ -30,6 +30,11 @@ Route::prefix('posts')->name('post.')->group(function () {
     Route::delete('/{post}', DestroyController::class)->name('delete');
 });
 
+Route::prefix('admin')->middleware('admin')->group(function () {
+    Route::get('/post', IndexController::class)->name('admin.post.index');
+});
+
+
 Route::get('/my_page', [MyPlaceController::class, 'index']);
 Route::get('/posts/update', [PostController::class, 'update']);
 Route::get('/posts/delete', [PostController::class, 'delete']);

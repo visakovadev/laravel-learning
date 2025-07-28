@@ -4,20 +4,24 @@ namespace App\Http\Controllers\Post;
 
 use App\Http\Controllers\Controller;
 use App\Http\Filters\PostFilter;
-use App\Http\Requests\Post\FilterReguest;
+use App\Http\Requests\Post\FilterRequest;
 use App\Models\Post;
+use Illuminate\Http\Request;
+
 class IndexController extends BaseController
 {
-    public function __invoke(FilterReguest $request)
+    public function __invoke(FilterRequest $request)
     {
         $data = $request->validated();
 
-        $filter = app()->make(PostFilter::class, ['queryParams'=> array_filter($data)]);
+        $data = $request->validated() ?? [];
+        $filter = app()->make(PostFilter::class, ['queryParams' => array_filter($data)]);
+
+
         $posts = Post::filter($filter)->paginate(10);
 
-
-//        /** @var \Illuminate\Pagination\LengthAwarePaginator|Collection|Post $posts */
-//        $posts = Post::query()->paginate(10);
-          return view('post.index', compact('posts'));
+        return view('post.index', compact('posts'));
     }
 }
+
+
