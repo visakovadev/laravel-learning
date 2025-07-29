@@ -4,7 +4,7 @@ namespace App\Http\Requests\Post;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreReguest extends FormRequest
+class StoreRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -25,6 +25,7 @@ class StoreReguest extends FormRequest
             'title' => 'string',
             'content' => 'string',
             'image' => 'string',
+            'likes' => '',
             'category_id' => '',
             'tags' => '',
         ];

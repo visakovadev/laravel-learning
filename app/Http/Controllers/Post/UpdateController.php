@@ -3,7 +3,8 @@
 namespace App\Http\Controllers\Post;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Post\UpdateReguest;
+use App\Http\Requests\Post\UpdateRequest;
+use App\Http\Resources\Post\PostResource;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\PostTag;
@@ -12,13 +13,15 @@ use Illuminate\Http\Request;
 
 class UpdateController extends BaseController
 {
-    public function __invoke(UpdateReguest $request, Post $post)
+    public function __invoke(UpdateRequest $request, Post $post)
     {
-        $data = request()->validate();
+        $data = $request->validated();
 
-        $this->service->update($post, $data);
+        $post = $this->service->update($post, $data);
 
-        return redirect()->route('post.show', $post->id);
+        return new PostResource($post);
+
+//        return redirect()->route('post.show', $post->id);
 
     }
 }
